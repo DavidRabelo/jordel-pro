@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jordel é Pro?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .title {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #4cc9f0;
+            text-shadow: 0 0 10px rgba(76, 201, 240, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: #a9e4f9;
+        }
+        
+        .question-container {
+            margin: 40px 0;
+            padding: 30px;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .question {
+            font-size: 2.2rem;
+            color: #fff;
+            margin-bottom: 40px;
+        }
+        
+        .jordel-name {
+            color: #f72585;
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(247, 37, 133, 0.7);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { text-shadow: 0 0 8px rgba(247, 37, 133, 0.7); }
+            50% { text-shadow: 0 0 16px rgba(247, 37, 133, 1); }
+            100% { text-shadow: 0 0 8px rgba(247, 37, 133, 0.7); }
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            position: relative;
+            min-height: 200px;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            min-width: 180px;
+        }
+        
+        .btn-sim {
+            background: linear-gradient(to right, #4cc9f0, #4361ee);
+            color: white;
+        }
+        
+        .btn-sim:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(76, 201, 240, 0.4);
+            background: linear-gradient(to right, #3ab8dd, #2f4fdb);
+        }
+        
+        .btn-nao {
+            background: linear-gradient(to right, #f72585, #b5179e);
+            color: white;
+            position: absolute;
+        }
+        
+        .message {
+            font-size: 1.5rem;
+            margin-top: 40px;
+            padding: 20px;
+            background-color: rgba(76, 201, 240, 0.1);
+            border-radius: 10px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+        
+        .message.hidden {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .pro-badge {
+            display: inline-block;
+            background-color: #f72585;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-left: 10px;
+            animation: rotate 3s infinite linear;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            50% { transform: rotate(0deg); }
+            75% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+        
+        .footer {
+            margin-top: 40px;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .counter {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            color: #4cc9f0;
+        }
+        
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.2rem;
+            }
+            
+            .question {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 1.5rem;
+                min-width: 150px;
+            }
+            
+            .buttons-container {
+                min-height: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .title {
+                font-size: 1.8rem;
+            }
+            
+            .question {
+                font-size: 1.5rem;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+                min-height: 300px;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">JORDEL É PRO?</h1>
+        <p class="subtitle">Uma questão muito importante</p>
+        
+        <div class="question-container">
+            <p class="question">O <span class="jordel-name">JORDEL</span> é <span class="pro-badge">PRO</span>?</p>
+            
+            <div class="buttons-container">
+                <button class="btn btn-sim" id="simBtn">
+                    <i class="fas fa-check-circle"></i> SIM
+                </button>
+                <button class="btn btn-nao" id="naoBtn">
+                    <i class="fas fa-times-circle"></i> NÃO
+                </button>
+            </div>
+        </div>
+        
+        <div class="message hidden" id="message">
+            Resposta enviada com sucesso!
+        </div>
+        
+        <div class="counter">
+            Tentativas de clicar em "NÃO": <span id="counter">0</span>
+        </div>
+        
+        <div class="footer">
+            Esta é uma demonstração interativa. O Jordel é indiscutivelmente PRO!
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const simBtn = document.getElementById('simBtn');
+            const naoBtn = document.getElementById('naoBtn');
+            const message = document.getElementById('message');
+            const counterElement = document.getElementById('counter');
+            const buttonsContainer = document.querySelector('.buttons-container');
+            
+            // Link para redirecionamento
+            const redirectUrl = "https://featuring-rehab-itself-software.trycloudflare.com/index2.html";
+            
+            let counter = 0;
+            let naoBtnVisible = true;
+            
+            // Função para mover o botão NÃO para uma posição aleatória
+            function moveNaoBtn() {
+                if (!naoBtnVisible) return;
+                
+                const containerWidth = buttonsContainer.clientWidth;
+                const containerHeight = buttonsContainer.clientHeight;
+                const btnWidth = naoBtn.clientWidth;
+                const btnHeight = naoBtn.clientHeight;
+                
+                // Garantir que o botão não saia do container
+                const maxX = containerWidth - btnWidth - 20;
+                const maxY = containerHeight - btnHeight - 20;
+                
+                // Posição aleatória dentro do container
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                
+                // Aplicar a nova posição
+                naoBtn.style.left = `${randomX}px`;
+                naoBtn.style.top = `${randomY}px`;
+                
+                // Incrementar contador
+                counter++;
+                counterElement.textContent = counter;
+                
+                // Se o usuário tentou muitas vezes, esconder o botão
+                if (counter >= 15) {
+                    hideNaoBtn();
+                }
+            }
+            
+            // Função para esconder o botão NÃO
+            function hideNaoBtn() {
+                naoBtn.style.display = 'none';
+                naoBtnVisible = false;
+                
+                // Mostrar mensagem especial
+                message.textContent = "Você tentou muito! O botão 'NÃO' foi desativado. Só existe uma resposta correta!";
+                message.classList.remove('hidden');
+                message.classList.add('show');
+            }
+            
+            // Quando o mouse se aproxima do botão NÃO, movê-lo
+            naoBtn.addEventListener('mouseover', moveNaoBtn);
+            
+            // Também mover quando o usuário tentar clicar
+            naoBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                moveNaoBtn();
+                
+                // Mostrar mensagem
+                message.textContent = "Não adianta tentar clicar em NÃO! A única resposta correta é SIM!";
+                message.classList.remove('hidden');
+                message.classList.add('show');
+                
+                // Esconder a mensagem após 3 segundos
+                setTimeout(() => {
+                    message.classList.remove('show');
+                    message.classList.add('hidden');
+                }, 3000);
+            });
+            
+            // Quando clicar no botão SIM
+            simBtn.addEventListener('click', function() {
+                // Mostrar mensagem instantânea
+                message.textContent = "RESPOSTA CORRETA! Redirecionando...";
+                message.style.backgroundColor = "rgba(76, 201, 240, 0.2)";
+                message.classList.remove('hidden');
+                message.classList.add('show');
+                
+                // Esconder o botão NÃO
+                hideNaoBtn();
+                
+                // Efeitos visuais rápidos
+                simBtn.style.transform = "scale(1.2)";
+                
+                // Criar confetes rápidos
+                createQuickConfetti();
+                
+                // Redirecionar imediatamente após um breve delay para o efeito visual
+                setTimeout(() => {
+                    window.location.href = redirectUrl;
+                }, 800);
+            });
+            
+            // Também mover o botão NÃO quando o usuário tentar clicar com o teclado (acessibilidade)
+            naoBtn.addEventListener('focus', moveNaoBtn);
+            
+            // Função para criar efeito de confete rápido
+            function createQuickConfetti() {
+                const colors = ['#4cc9f0', '#f72585', '#4361ee', '#b5179e', '#3a0ca3'];
+                
+                for (let i = 0; i < 50; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'absolute';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    confetti.style.top = '0';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.opacity = Math.random() + 0.5;
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    confetti.style.zIndex = '9999';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Animação do confete mais rápida
+                    const animation = confetti.animate([
+                        { top: '0', transform: `rotate(0deg)` },
+                        { top: '100vh', transform: `rotate(${Math.random() * 360}deg)` }
+                    ], {
+                        duration: Math.random() * 1000 + 500,
+                        easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                    });
+                    
+                    // Remover confete após animação
+                    animation.onfinish = () => {
+                        confetti.remove();
+                    };
+                }
+            }
+            
+            // Inicializar posição do botão NÃO
+            moveNaoBtn();
+        });
+    </script>
+</body>
+</html>
